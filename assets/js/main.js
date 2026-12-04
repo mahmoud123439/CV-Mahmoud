@@ -48,10 +48,25 @@
   /**
    * Mobile nav toggle
    */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('#navbar').classList.toggle('navbar-mobile')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
+  const navbarToggle = select('.mobile-nav-toggle')
+  const setMobileNav = open => {
+    select('#navbar').classList.toggle('navbar-mobile', open)
+    navbarToggle.classList.toggle('bi-list', !open)
+    navbarToggle.classList.toggle('bi-x', open)
+    navbarToggle.setAttribute('aria-expanded', String(open))
+    navbarToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation')
+  }
+  on('click', '.mobile-nav-toggle', () => setMobileNav(!select('#navbar').classList.contains('navbar-mobile')))
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && select('#navbar').classList.contains('navbar-mobile')) {
+      setMobileNav(false)
+      navbarToggle.focus()
+      event.preventDefault()
+    }
+  })
+  const mobileMenuQuery = window.matchMedia('(max-width: 991px)')
+  mobileMenuQuery.addEventListener('change', () => {
+    if (!mobileMenuQuery.matches) setMobileNav(false)
   })
 
   /**
@@ -74,10 +89,7 @@
       this.classList.add('active')
 
       if (navbar.classList.contains('navbar-mobile')) {
-        navbar.classList.remove('navbar-mobile')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
+        setMobileNav(false)
       }
 
       if (this.hash == '#header') {
