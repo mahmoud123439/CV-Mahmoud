@@ -266,6 +266,11 @@ h6 {
 * Mobile Navigation 
 */
 .mobile-nav-toggle {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  min-width: 44px;
+  min-height: 44px;
   color: #fff;
   font-size: 28px;
   cursor: pointer;
@@ -1182,4 +1187,9 @@ section .container {
 
 .credits a:hover {
   color: #fff;
+}
+
+:where(a,button):focus-visible { outline: 2px solid #68ff9b; outline-offset: 3px; }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}
 }
